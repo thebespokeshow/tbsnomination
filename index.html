@@ -3,152 +3,500 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Bespoke Show · Speak to the next generation of business leaders</title>
-<meta name="description" content="A curated panel of 2–3 senior practitioners, moderated live by Sid Baliga, in front of B-School students and faculty. Nominate a speaker — or yourself.">
+<title>The Bespoke Show · Real People. Real Perspectives.</title>
+<meta name="description" content="India's campus-run conversation series. Senior industry practitioners on stage, students running the show, and a room that thinks. Start a TBS Chapter or nominate a speaker.">
 <link rel="canonical" href="https://www.thebespokeshow.site/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Bespoke Show">
-<meta property="og:title" content="The Bespoke Show · Speak to the next generation of business leaders">
-<meta property="og:description" content="A curated panel of 2–3 senior practitioners, moderated live by Sid Baliga, in front of B-School students and faculty. Nominate a speaker — or yourself.">
+<meta property="og:title" content="The Bespoke Show · Real People. Real Perspectives.">
+<meta property="og:description" content="India's campus-run conversation series. Senior industry practitioners on stage, students running the show, and a room that thinks.">
 <meta property="og:url" content="https://www.thebespokeshow.site/">
 <meta property="og:image" content="https://www.thebespokeshow.site/images/gallery/gat-panel-2026.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/tbs-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/config.js"></script>
+<style>
+  /* ---------- Home page (scoped: x-*) ---------- */
+  :root {
+    --x-cream: #F8F5EE;
+    --x-paper: #FFFDF8;
+    --x-sand: #F3ECDA;
+    --x-ink: #1B1B1B;
+    --x-body: #4A4740;
+    --x-muted: #8C8577;
+    --x-gold: #A98342;
+    --x-gold-lt: #C49A5E;
+    --x-line: #E2DACA;
+    --x-serif: 'Playfair Display', Georgia, serif;
+    --x-sans: 'DM Sans', Arial, sans-serif;
+  }
+  .x-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+  .x-eyebrow { font-family: var(--x-sans); font-size: 12px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--x-gold); }
+  .x-h2 { font-family: var(--x-serif); font-weight: 700; font-size: clamp(34px, 4.6vw, 58px); line-height: 1.06; letter-spacing: -.01em; color: var(--x-ink); margin: 14px 0 0; }
+  .x-h2 em { font-style: italic; font-weight: 400; color: var(--x-gold); }
+  .x-lede { font-family: var(--x-sans); font-size: 19px; line-height: 1.65; color: var(--x-body); max-width: 640px; }
+  .x-sec { padding: 120px 0; }
+  .x-sec.sand { background: var(--x-sand); }
+  .x-sec.paper { background: var(--x-paper); }
+  .x-rule { height: 1px; background: var(--x-line); border: 0; margin: 0; }
+
+  /* Nav additions */
+  .nav-links .x-ext::after { content: " \2197"; font-size: .85em; }
+  @media (max-width: 760px) { .nav-links .x-hide-m { display: none; } }
+
+  /* Hero */
+  .x-hero { padding: 72px 0 96px; }
+  .x-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
+  .x-hero h1 { font-family: var(--x-serif); font-weight: 900; font-size: clamp(48px, 7.4vw, 104px); line-height: .96; letter-spacing: -.025em; color: var(--x-ink); margin: 22px 0 28px; }
+  .x-hero h1 em { display: block; font-style: italic; font-weight: 400; color: var(--x-gold); letter-spacing: -.02em; }
+  .x-hero .x-lede { margin: 0 0 36px; }
+  .x-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .x-hero-media { position: relative; isolation: isolate; }
+  .x-hero-media img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .x-hero-media::before { content: ""; position: absolute; inset: -18px 18px 18px -18px; border: 1px solid var(--x-gold-lt); z-index: -1; }
+  .x-hero-tag { position: absolute; left: 0; bottom: 0; background: var(--x-cream); padding: 14px 20px 0 0; font-family: var(--x-sans); font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--x-ink); }
+  .x-stats { display: flex; gap: 56px; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--x-line); }
+  .x-stat-n { font-family: var(--x-serif); font-weight: 700; font-size: 40px; line-height: 1; color: var(--x-ink); }
+  .x-stat-l { font-family: var(--x-sans); font-size: 13px; color: var(--x-muted); margin-top: 8px; letter-spacing: .02em; }
+
+  /* Panellists band */
+  .x-band { background: var(--x-sand); padding: 56px 0; text-align: center; }
+  .x-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 34px; max-width: 1020px; margin: 22px auto 0; }
+  .x-names span { font-family: var(--x-sans); font-weight: 700; font-size: 17px; letter-spacing: .01em; color: var(--x-ink); white-space: nowrap; }
+
+  /* Manifesto */
+  .x-manifesto { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .x-manifesto p { font-family: var(--x-sans); font-size: 18px; line-height: 1.75; color: var(--x-body); margin: 0 0 20px; }
+  .x-pillars { margin-top: 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .x-pillar { border-top: 2px solid var(--x-ink); padding-top: 22px; }
+  .x-pillar-n { font-family: var(--x-serif); font-style: italic; font-size: 22px; color: var(--x-gold); }
+  .x-pillar h3 { font-family: var(--x-serif); font-weight: 700; font-size: 26px; line-height: 1.2; color: var(--x-ink); margin: 10px 0 12px; }
+  .x-pillar p { font-family: var(--x-sans); font-size: 16px; line-height: 1.65; color: var(--x-body); margin: 0; }
+
+  /* Watch */
+  .x-watch-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; }
+  .x-video { position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--x-sand); overflow: hidden; }
+  .x-video button { all: unset; cursor: pointer; position: absolute; inset: 0; display: block; }
+  .x-video img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+  .x-video button:hover img { transform: scale(1.03); }
+  .x-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .x-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(248,245,238,.94); box-shadow: 0 10px 30px rgba(0,0,0,.18); transition: transform .25s ease; }
+  .x-play::after { content: ""; position: absolute; left: 34px; top: 27px; border-style: solid; border-width: 15px 0 15px 24px; border-color: transparent transparent transparent var(--x-ink); }
+  .x-video button:hover .x-play { transform: scale(1.08); }
+  .x-feature-cap { display: flex; justify-content: space-between; gap: 24px; align-items: baseline; margin-top: 20px; }
+  .x-feature-cap h3 { font-family: var(--x-serif); font-weight: 700; font-size: 30px; line-height: 1.2; color: var(--x-ink); margin: 0; }
+  .x-feature-cap span { font-family: var(--x-sans); font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--x-gold); white-space: nowrap; }
+  .x-rail { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+  .x-rail .x-video .x-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .x-rail .x-video .x-play::after { left: 22px; top: 18px; border-width: 10px 0 10px 16px; }
+  .x-rail h4 { font-family: var(--x-serif); font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--x-ink); margin: 14px 0 4px; }
+  .x-rail small { font-family: var(--x-sans); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--x-muted); }
+
+  /* Chapter model */
+  .x-chapter-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 80px; align-items: start; }
+  .x-split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .x-split h3 { font-family: var(--x-serif); font-weight: 700; font-size: 24px; color: var(--x-ink); margin: 0 0 18px; padding-top: 18px; border-top: 3px solid var(--x-gold-lt); }
+  .x-split .ink h3 { border-top-color: var(--x-ink); }
+  .x-split dl { margin: 0; }
+  .x-split dt { font-family: var(--x-sans); font-weight: 700; font-size: 16px; color: var(--x-ink); margin-top: 16px; }
+  .x-split dd { font-family: var(--x-sans); font-size: 15px; line-height: 1.6; color: var(--x-body); margin: 4px 0 0; }
+  .x-gains { margin-top: 48px; padding: 32px 36px; background: var(--x-paper); border: 1px solid var(--x-line); }
+  .x-gains ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 32px; }
+  .x-gains li { font-family: var(--x-sans); font-size: 15px; line-height: 1.55; color: var(--x-body); padding-left: 20px; position: relative; }
+  .x-gains li::before { content: ""; position: absolute; left: 0; top: 8px; width: 8px; height: 8px; background: var(--x-gold-lt); }
+  .x-gains strong { color: var(--x-ink); }
+
+  /* Season */
+  .x-season-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 64px; align-items: start; margin-top: 48px; }
+  .x-season-grid figure { margin: 0; }
+  .x-season-grid img { width: 100%; height: auto; display: block; }
+  .x-season-grid figcaption { font-family: var(--x-sans); font-size: 14px; line-height: 1.6; color: var(--x-muted); margin-top: 14px; }
+  .x-event { padding: 22px 0; border-bottom: 1px solid var(--x-line); }
+  .x-event:first-of-type { border-top: 1px solid var(--x-line); }
+  .x-event-d { font-family: var(--x-sans); font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--x-gold); }
+  .x-event-t { font-family: var(--x-serif); font-weight: 700; font-size: 22px; line-height: 1.25; color: var(--x-ink); margin: 8px 0 6px; }
+  .x-event-w { font-family: var(--x-sans); font-size: 14px; color: var(--x-body); }
+
+  /* Campuses */
+  .x-campus { columns: 2; column-gap: 64px; margin-top: 48px; }
+  .x-campus div { break-inside: avoid; display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--x-line); }
+  .x-campus b { font-family: var(--x-serif); font-weight: 700; font-size: 20px; color: var(--x-ink); }
+  .x-campus span { font-family: var(--x-sans); font-size: 13px; color: var(--x-muted); text-align: right; white-space: nowrap; }
+
+  /* Speak */
+  .x-speak { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .x-crit { list-style: none; margin: 0; padding: 0; }
+  .x-crit li { font-family: var(--x-sans); font-size: 17px; line-height: 1.5; color: var(--x-ink); padding: 16px 0 16px 34px; border-bottom: 1px solid var(--x-line); position: relative; }
+  .x-crit li::before { content: "\2726"; position: absolute; left: 0; top: 16px; color: var(--x-gold-lt); }
+
+  /* Junior */
+  .x-junior { display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; padding: 56px 64px; background: var(--x-paper); border: 1px solid var(--x-line); }
+  .x-junior h2 { font-family: var(--x-serif); font-weight: 700; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.1; color: var(--x-ink); margin: 12px 0 12px; }
+  .x-junior h2 em { font-style: italic; font-weight: 400; color: var(--x-gold); }
+  .x-junior p { font-family: var(--x-sans); font-size: 17px; line-height: 1.6; color: var(--x-body); margin: 0; max-width: 620px; }
+
+  /* Closing CTA */
+  .x-close { text-align: center; }
+  .x-close .x-h2 { max-width: 900px; margin: 14px auto 22px; }
+  .x-close .x-lede { margin: 0 auto 36px; }
+  .x-close .x-actions { justify-content: center; }
+
+  /* Footer additions */
+  .x-foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+  .x-foot-links a { font-family: var(--x-sans); font-size: 14px; color: var(--x-body); text-decoration: none; }
+  .x-foot-links a:hover { color: var(--x-gold); }
+
+  /* Reveal */
+  .x-reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease; }
+  .x-reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .x-reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .x-sec { padding: 84px 0; }
+    .x-hero-grid, .x-manifesto, .x-chapter-grid, .x-season-grid, .x-speak { grid-template-columns: 1fr; gap: 44px; }
+    .x-hero-media { max-width: 520px; }
+    .x-hero-media img { aspect-ratio: 4 / 3; }
+    .x-pillars, .x-rail { grid-template-columns: 1fr; gap: 36px; }
+    .x-watch-head { flex-direction: column; align-items: start; }
+    .x-junior { grid-template-columns: 1fr; padding: 40px 32px; }
+  }
+  @media (max-width: 640px) {
+    .x-wrap { padding: 0 22px; }
+    .x-stats { gap: 28px; }
+    .x-stat-n { font-size: 30px; }
+    .x-split, .x-gains ul { grid-template-columns: 1fr; }
+    .x-campus { columns: 1; }
+    .x-feature-cap { flex-direction: column; gap: 6px; }
+    .x-names { gap: 10px 22px; }
+    .x-names span { font-size: 15px; }
+  }
+</style>
 </head>
 <body>
 <nav class="site-nav">
   <a href="/" class="tbs-logo"><img src="/images/tbs-logo.png" alt="The Bespoke Show"></a>
   <div class="nav-links">
-    <a href="/" class="active">Home</a>
-    <a href="/gallery">Gallery</a>
-    <a href="/host">Host TBS</a>
+    <a href="/" class="active x-hide-m">Home</a>
+    <a href="/gallery" class="x-hide-m">Gallery</a>
+    <a href="/host">Start a Chapter</a>
+    <a href="https://junior.thebespokeshow.site" class="x-ext">Junior</a>
     <a href="/nominate" class="cta">Nominate<span class="long"> a Speaker</span></a>
   </div>
 </nav>
 
-<div class="hero">
-  <div class="hero-eyebrow">The Bespoke Show &nbsp;·&nbsp; Season 02 &nbsp;·&nbsp; Now live</div>
-  <div class="hero-title">THE ROOM<br><span class="accent">THINKS.</span></div>
-  <div class="hero-sub">
-    Senior practitioners. A curated conversation.<br>
-    An honest room to Think. Brainstorm. Share.
-  </div>
-  <div class="hero-actions">
-    <a class="btn btn-primary" href="/nominate">Nominate a Speaker</a>
-    <a class="text-link" href="/host">Representing a college? Host TBS →</a>
-  </div>
-  <div class="hero-stats">
-    <div><div class="stat-num">100+</div><div class="stat-label">Industry leaders on stage</div></div>
-    <div><div class="stat-num">7+</div><div class="stat-label">Campuses hosted</div></div>
-    <div><div class="stat-num">Season 02</div><div class="stat-label">Live at GAT</div></div>
-  </div>
-</div>
-
-<div class="section" id="about">
-  <div class="eyebrow">Why Be In The Room</div>
-  <div class="section-title">Not a guest lecture.<br>Not a webinar.</div>
-  <div class="what-grid">
-    <div class="what-body">
-      <p>The Bespoke Show is a curated industry panel — 2 to 3 senior practitioners, moderated live by Sid Baliga, on a topic agreed in advance.</p>
-      <p>No motivational speeches. No recruitment pitches. No slide deck needed. Real practitioners talking about what actually works, what fails, and what they wish they knew earlier.</p>
-      <p>Students and faculty are the audience, and the conversation is calibrated to a B-School campus. The room leaves with something they can use.</p>
+<!-- HERO -->
+<header class="x-hero">
+  <div class="x-wrap x-hero-grid">
+    <div>
+      <div class="x-eyebrow">The Bespoke Show &nbsp;&middot;&nbsp; Season 02</div>
+      <h1>Real people.<em>Real perspectives.</em></h1>
+      <p class="x-lede">India&rsquo;s campus-run conversation series. Senior practitioners on stage, students running the show, and a room that leaves thinking differently.</p>
+      <div class="x-actions">
+        <a class="btn btn-primary" href="/host">Start a Chapter</a>
+        <a class="btn btn-outline" href="/nominate">Nominate a Speaker</a>
+      </div>
+      <div class="x-stats">
+        <div><div class="x-stat-n">100+</div><div class="x-stat-l">Industry leaders on stage</div></div>
+        <div><div class="x-stat-n">9</div><div class="x-stat-l">Campuses hosted</div></div>
+        <div><div class="x-stat-n">02</div><div class="x-stat-l">Seasons and counting</div></div>
+      </div>
     </div>
-    <div class="pillars">
-      <div class="pillar"><div class="pillar-num">01</div><div class="pillar-label">A Curated Panel</div><div class="pillar-body">You share the stage with 1–2 other hand-picked practitioners. No filler.</div></div>
-      <div class="pillar"><div class="pillar-num">02</div><div class="pillar-label">Sharp Moderation</div><div class="pillar-body">Sid moderates. The conversation has a destination. It doesn't drift.</div></div>
-      <div class="pillar"><div class="pillar-num">03</div><div class="pillar-label">A Room That Listens</div><div class="pillar-body">Students and faculty, candid questions, and a topic that fits your experience.</div></div>
+    <div class="x-hero-media">
+      <img src="/images/gallery/gat-panel-2026.jpg" alt="A TBS panel in session on campus" width="1280" height="720">
+      <div class="x-hero-tag">The room thinks.</div>
     </div>
   </div>
-</div>
+</header>
 
-<div class="alt-bg">
-  <div class="section" id="season-02">
-    <div class="eyebrow">Season 02</div>
-    <div class="section-title">Season 02 is live.</div>
-    <div class="season-grid">
+<!-- PAST PANELLISTS -->
+<section class="x-band">
+  <div class="x-wrap">
+    <div class="x-eyebrow">Past panellists from</div>
+    <div class="x-names">
+      <span>Deloitte</span><span>SAP</span><span>Standard Chartered</span><span>Tata Communications</span><span>Cognizant</span><span>L&amp;T</span><span>Toyota</span><span>Sony Entertainment</span><span>Viacom18</span><span>Hindustan Times</span><span>UST Global</span><span>GMR</span><span>Aster</span><span>Aptech</span><span>Kalaari</span><span>CII</span><span>NASSCOM</span><span>IIM Ahmedabad</span><span>IIM Bangalore</span>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="x-sec" id="about">
+  <div class="x-wrap">
+    <div class="x-manifesto x-reveal">
       <div>
-        <div class="photo-frame"><img src="/images/gallery/gat-panel-2026.jpg" alt="TBS panel at Global Academy of Technology, Season 02 opener" width="1280" height="720"></div>
-        <div class="photo-cap">Season 02 opener · Global Academy of Technology, Bengaluru · 10 Oct 2026 · “How is AI Democratizing Product Development?”</div>
+        <div class="x-eyebrow">Why be in the room</div>
+        <h2 class="x-h2">Not a guest lecture.<br><em>Not a webinar.</em></h2>
       </div>
-      <div class="upcoming">
-        <div class="upcoming-label">Coming up</div>
-        <div class="event-card">
-          <div class="event-date">Sat · 14 Nov 2026</div>
-          <div class="event-topic">Employability = Capability × Visibility</div>
-          <div class="event-where">Global Academy of Technology</div>
-        </div>
-        <div class="event-card">
-          <div class="event-date">Sat · 5 Dec 2026</div>
-          <div class="event-topic">The Skill Behind Every Career</div>
-          <div class="event-where">Kristu Jayanti University</div>
-        </div>
-        <div class="event-card">
-          <div class="event-date">Sat · 12 Dec 2026</div>
-          <div class="event-topic">Topic to be announced</div>
-          <div class="event-where">Global Academy of Technology</div>
-        </div>
-        <a class="btn btn-outline" href="/gallery" style="text-align:center;">See the gallery</a>
+      <div>
+        <p>The Bespoke Show puts serving CXOs, founders and functional heads in front of students for an unscripted conversation on a topic that matters right now.</p>
+        <p>No motivational speeches. No recruitment pitches. No slide decks. Just practitioners talking about what actually works, what fails, and what they wish they had known earlier.</p>
+        <p>The audience is in the discussion, not watching it happen. The room leaves with something it can use.</p>
       </div>
     </div>
+    <div class="x-pillars">
+      <div class="x-pillar x-reveal"><div class="x-pillar-n">01</div><h3>A curated panel</h3><p>Two to four hand-picked practitioners, chosen for the topic. No filler, no fluff.</p></div>
+      <div class="x-pillar x-reveal"><div class="x-pillar-n">02</div><h3>Topics with an edge</h3><p>Current, debatable themes that give everyone in the room a reason to speak.</p></div>
+      <div class="x-pillar x-reveal"><div class="x-pillar-n">03</div><h3>Run by students</h3><p>Each campus chapter runs its own show, with a faculty moderator on stage.</p></div>
+    </div>
   </div>
-</div>
+</section>
 
-<div class="section" id="who">
-  <div class="eyebrow">Who We're Looking For</div>
-  <div class="section-title">People who have done the work.</div>
-  <div class="nom-intro" style="margin-bottom:36px;">
-    <div class="nom-body">
-      <p>TBS panels work because the people in them have actually done the work — not just observed it. If you know someone whose thinking would shift how students see Sales or HR, we want to hear about them.</p>
-      <p>Self-nominations are equally welcome. If you think you belong in the room, make the case.</p>
+<!-- WATCH -->
+<section class="x-sec sand" id="watch">
+  <div class="x-wrap">
+    <div class="x-watch-head x-reveal">
+      <div>
+        <div class="x-eyebrow">Watch</div>
+        <h2 class="x-h2">Ideas from <em>the room.</em></h2>
+      </div>
+      <a class="text-link" href="https://www.youtube.com/@thebespokeshow">Watch all on YouTube &rarr;</a>
     </div>
-    <div class="nom-criteria">
-      <div class="criterion"><div class="c-dot"></div><div class="c-text">10+ years in Sales, HR, or adjacent leadership</div></div>
-      <div class="criterion"><div class="c-dot"></div><div class="c-text">Opinions earned through real experience — not theory</div></div>
-      <div class="criterion"><div class="c-dot"></div><div class="c-text">Can hold a room without a slide deck</div></div>
-      <div class="criterion"><div class="c-dot"></div><div class="c-text">Comfortable speaking candidly in front of students</div></div>
-      <div class="criterion"><div class="c-dot"></div><div class="c-text">Based in or willing to travel to Bangalore</div></div>
-    </div>
+    <div id="x-feature" class="x-reveal"></div>
+    <div id="x-rail" class="x-rail"></div>
   </div>
-  <a class="btn btn-primary" href="/nominate">Nominate a Speaker</a>
-</div>
+</section>
 
-<div class="alt-bg">
-  <div class="section" id="history">
-    <div class="eyebrow">The Campuses</div>
-    <div class="section-title">The rooms we've built.</div>
-    <div class="campus-grid">
-      <div class="campus-card"><div class="campus-name">Global Academy of Technology</div><div class="campus-city">Bangalore · Season 02</div></div>
-      <div class="campus-card"><div class="campus-name">Kristu Jayanti University</div><div class="campus-city">Bangalore · Hosting 5 Dec 2026</div></div>
-      <div class="campus-card"><div class="campus-name">IIT Hyderabad</div><div class="campus-city">Hyderabad</div></div>
-      <div class="campus-card"><div class="campus-name">Acharya Bangalore B-School</div><div class="campus-city">Bangalore</div></div>
-      <div class="campus-card"><div class="campus-name">Garden City University</div><div class="campus-city">Bangalore</div></div>
-      <div class="campus-card"><div class="campus-name">IIJNM</div><div class="campus-city">Indian Institute of Journalism &amp; New Media</div></div>
-      <div class="campus-card"><div class="campus-name">Vanguard Business School</div><div class="campus-city">Bangalore</div></div>
-      <div class="campus-card"><div class="campus-name">Dayananda Sagar Business Academy</div><div class="campus-city">Bangalore</div></div>
-      <div class="campus-card"><div class="campus-name">IFIM B-School</div><div class="campus-city">Bangalore</div></div>
+<!-- CHAPTER MODEL -->
+<section class="x-sec" id="chapters">
+  <div class="x-wrap x-chapter-grid">
+    <div class="x-reveal">
+      <div class="x-eyebrow">Now opening across India</div>
+      <h2 class="x-h2">One show.<br><em>Many campuses.</em></h2>
+      <p class="x-lede" style="margin-top:24px;">TBS is becoming a network of campus chapters. Each chapter is run by its own students and moderated by its own faculty. Every stage carries the TBS standard.</p>
+      <div class="x-actions" style="margin-top:32px;">
+        <a class="btn btn-primary" href="/host">Claim your campus chapter</a>
+      </div>
+      <p style="font-family:var(--x-sans);font-size:14px;color:var(--x-muted);margin-top:14px;">One chapter per campus.</p>
     </div>
-    <div class="past-note">Season 01 ran across campuses in Bangalore and Hyderabad. Season 02 began at Global Academy of Technology.</div>
-    <p class="campus-cta"><a class="text-link" href="/host">Want TBS on your campus? Request a session →</a></p>
+    <div class="x-reveal">
+      <div class="x-split">
+        <div>
+          <h3>We bring</h3>
+          <dl>
+            <dt>Industry speakers</dt><dd>CXOs, entrepreneurs and industry veterans, sourced, screened and confirmed.</dd>
+            <dt>Curated topics</dt><dd>A theme each month, with discussion points ready for the stage.</dd>
+            <dt>Moderator &amp; crew training</dt><dd>We prepare your faculty moderator and brief your student crew.</dd>
+            <dt>Social media</dt><dd>Posters, speaker announcements and post-event amplification.</dd>
+          </dl>
+        </div>
+        <div class="ink">
+          <h3>Your chapter brings</h3>
+          <dl>
+            <dt>A Faculty Moderator</dt><dd>Who anchors the conversation on stage.</dd>
+            <dt>A Chapter President</dt><dd>Who leads The Showrunners, the student crew that hosts, runs logistics, welcomes the panel and records the session.</dd>
+            <dt>The room</dt><dd>Students and faculty, in the discussion.</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="x-gains">
+        <div class="x-eyebrow">What students carry out of the room</div>
+        <ul>
+          <li><strong>An industry&ndash;academia bridge.</strong> They run a show with senior leaders as guests.</li>
+          <li><strong>Micro-mentoring.</strong> Panellists stay back for direct conversations.</li>
+          <li><strong>Live projects and internships</strong> that surface from the room.</li>
+          <li><strong>A place in the TBS tribe.</strong> A growing network of chapters across India.</li>
+        </ul>
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+<!-- SEASON 02 -->
+<section class="x-sec paper" id="season-02">
+  <div class="x-wrap">
+    <div class="x-reveal">
+      <div class="x-eyebrow">Season 02</div>
+      <h2 class="x-h2">Season 02 <em>is live.</em></h2>
+    </div>
+    <div class="x-season-grid">
+      <figure class="x-reveal">
+        <img src="/images/gallery/gat-panel-2026.jpg" alt="TBS panel at Global Academy of Technology, Season 02 opener" width="1280" height="720" loading="lazy">
+        <figcaption>Season 02 opener &middot; Global Academy of Technology, Bengaluru &middot; &ldquo;How is AI Democratizing Product Development?&rdquo;</figcaption>
+      </figure>
+      <div class="x-reveal">
+        <div class="x-eyebrow" style="margin-bottom:18px;">Coming up</div>
+        <div class="x-event">
+          <div class="x-event-d">Sat &middot; 5 Dec 2026</div>
+          <div class="x-event-t">The Skill Behind Every Career</div>
+          <div class="x-event-w">Kristu Jayanti University</div>
+        </div>
+        <div class="x-event">
+          <div class="x-event-d">Sat &middot; 12 Dec 2026</div>
+          <div class="x-event-t">Topic to be announced</div>
+          <div class="x-event-w">Global Academy of Technology</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUSES -->
+<section class="x-sec" id="campuses">
+  <div class="x-wrap">
+    <div class="x-reveal">
+      <div class="x-eyebrow">The campuses</div>
+      <h2 class="x-h2">The rooms <em>we&rsquo;ve built.</em></h2>
+    </div>
+    <div class="x-campus x-reveal">
+      <div><b>IIT Hyderabad</b><span>Hyderabad</span></div>
+      <div><b>Global Academy of Technology</b><span>Bengaluru &middot; Season 02</span></div>
+      <div><b>Kristu Jayanti University</b><span>Bengaluru &middot; Season 02</span></div>
+      <div><b>Acharya Bangalore B-School</b><span>Bengaluru</span></div>
+      <div><b>IFIM B-School</b><span>Bengaluru</span></div>
+      <div><b>Dayananda Sagar</b><span>Bengaluru</span></div>
+      <div><b>Garden City University</b><span>Bengaluru</span></div>
+      <div><b>Vanguard Business School</b><span>Bengaluru</span></div>
+      <div><b>IIJNM</b><span>Bengaluru</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPEAK -->
+<section class="x-sec sand" id="speak">
+  <div class="x-wrap x-speak">
+    <div class="x-reveal">
+      <div class="x-eyebrow">Speak at TBS</div>
+      <h2 class="x-h2">People who have <em>done the work.</em></h2>
+      <p class="x-lede" style="margin-top:24px;">TBS panels work because the people on them have done the work, not just observed it. Know someone whose thinking would change how students see business? Nominate them, or make the case for yourself.</p>
+      <div class="x-actions" style="margin-top:32px;"><a class="btn btn-primary" href="/nominate">Nominate a Speaker</a></div>
+    </div>
+    <ul class="x-crit x-reveal">
+      <li>10+ years leading a function, a business or a company of your own</li>
+      <li>Opinions earned through real experience, not theory</li>
+      <li>Can hold a room without a slide deck</li>
+      <li>Comfortable speaking candidly in front of students</li>
+      <li>Open to leaders across India</li>
+    </ul>
+  </div>
+</section>
+
+<!-- JUNIOR -->
+<section class="x-sec" id="junior">
+  <div class="x-wrap">
+    <div class="x-junior x-reveal">
+      <div>
+        <div class="x-eyebrow">For schools</div>
+        <h2>TBS <em>Junior</em></h2>
+        <p>The Bespoke Show for school students: talks, panels and the TBS Junior Chronicle. Young voices, taken seriously.</p>
+      </div>
+      <a class="btn btn-outline" href="https://junior.thebespokeshow.site">Visit TBS Junior &#8599;</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="x-sec paper x-close">
+  <div class="x-wrap x-reveal">
+    <div class="x-eyebrow">Join the TBS tribe</div>
+    <h2 class="x-h2">Bring the room <em>to your campus.</em></h2>
+    <p class="x-lede">Nominate a Faculty Moderator and a Chapter President, and we&rsquo;ll plan your first show together.</p>
+    <div class="x-actions">
+      <a class="btn btn-primary" href="/host">Start a Chapter</a>
+      <a class="btn btn-outline" href="/nominate">Nominate a Speaker</a>
+    </div>
+  </div>
+</section>
+
 <div class="footer-outer">
   <div class="footer-inner">
     <div class="footer-left">
       <a href="/" class="tbs-logo tbs-logo-lg"><img src="/images/tbs-logo.png" alt="The Bespoke Show"></a>
-      <div class="footer-meta">Hosted by Sid Baliga</div>
-      <div class="footer-tm">® The Bespoke Show is a registered trademark.</div>
+      <div class="x-foot-links">
+        <a href="/gallery">Gallery</a>
+        <a href="/host">Start a Chapter</a>
+        <a href="/nominate">Nominate a Speaker</a>
+        <a href="https://junior.thebespokeshow.site">TBS Junior &#8599;</a>
+        <a href="https://www.youtube.com/@thebespokeshow">YouTube &#8599;</a>
+      </div>
+      <div class="footer-tm">&reg; The Bespoke Show is a registered trademark.</div>
     </div>
     <div class="footer-right">
+      <div class="footer-contact"><a href="mailto:hello@thebespokeshow.site">hello@thebespokeshow.site</a></div>
       <div class="footer-contact"><a href="tel:+919900092156">+91 99000 92156</a></div>
-      <div class="footer-season">The Bespoke Show · Season 02 · 2026</div>
+      <div class="footer-season">The Bespoke Show &middot; Season 02 &middot; 2026&ndash;27</div>
     </div>
   </div>
 </div>
 
 <script src="/assets/site.js"></script>
+<script>
+/* ---- TBS talks: add a line per video. id = the part after watch?v= ---- */
+var TBS_PLAYLIST = 'PLkID6U0T-ZlSd5F3Nx5BNxxaO3YjwzprS'; /* TBS Corporate playlist */
+var TBS_FEATURE = { id: 'xeyITDehIQ4', title: 'The TBS Corporate collection', where: 'Full playlist' };
+var TBS_TALKS = [
+  /* rail of individual talks: { id: '...', title: '...', where: '...' } */
+];
+
+(function () {
+  function card(t, big, playlist) {
+    var w = document.createElement('div');
+    w.className = 'x-video';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Play: ' + t.title);
+    var img = document.createElement('img');
+    img.alt = t.title + ', ' + t.where;
+    img.loading = big ? 'eager' : 'lazy';
+    img.src = 'https://i.ytimg.com/vi/' + t.id + (big ? '/maxresdefault.jpg' : '/hqdefault.jpg');
+    img.onerror = function () { if (img.src.indexOf('hqdefault') < 0) img.src = 'https://i.ytimg.com/vi/' + t.id + '/hqdefault.jpg'; };
+    var p = document.createElement('span');
+    p.className = 'x-play';
+    b.appendChild(img); b.appendChild(p);
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = playlist
+        ? 'https://www.youtube-nocookie.com/embed/videoseries?list=' + playlist + '&autoplay=1&rel=0&modestbranding=1'
+        : 'https://www.youtube-nocookie.com/embed/' + t.id + '?autoplay=1&rel=0&modestbranding=1';
+      f.title = t.title;
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      w.innerHTML = '';
+      w.appendChild(f);
+    });
+    w.appendChild(b);
+    return w;
+  }
+
+  var feature = document.getElementById('x-feature');
+  var rail = document.getElementById('x-rail');
+  if (TBS_FEATURE) {
+    var f = TBS_FEATURE;
+    feature.appendChild(card(f, true, TBS_PLAYLIST));
+    var cap = document.createElement('div');
+    cap.className = 'x-feature-cap';
+    cap.innerHTML = '<h3></h3><span></span>';
+    cap.querySelector('h3').textContent = f.title;
+    cap.querySelector('span').textContent = f.where;
+    feature.appendChild(cap);
+  }
+  if (TBS_TALKS.length) {
+    TBS_TALKS.forEach(function (t) {
+      var d = document.createElement('div');
+      d.className = 'x-reveal';
+      d.appendChild(card(t, false));
+      var h = document.createElement('h4'); h.textContent = t.title;
+      var s = document.createElement('small'); s.textContent = t.where;
+      d.appendChild(h); d.appendChild(s);
+      rail.appendChild(d);
+    });
+  } else {
+    rail.style.display = 'none';
+  }
+
+  /* Scroll reveal */
+  var els = document.querySelectorAll('.x-reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
 </body>
 </html>
