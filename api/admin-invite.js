@@ -72,19 +72,19 @@ function buildHtml(o) {
       detail('When', esc(when)) + detail('Where', whereHtml) + (s.moderator_name ? detail('Moderator', esc(s.moderator_name) + (s.moderator_role ? ', ' + esc(s.moderator_role) : '')) : '') +
     '</table></td></tr>' +
     (rows ? '<tr><td style="padding:26px 36px 0"><div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:' + AMBER + ';font-weight:700;padding-bottom:6px">On the panel</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0">' + rows + '</table></td></tr>' : '') +
-    '<tr><td style="padding:26px 36px 0;font-size:15px;line-height:1.6;color:' + INK + '">' + (isPanel ? 'Our showrunners will coordinate pick-up and drop with you directly. ' : '') + 'The calendar invitation is attached to this email. Accept it to hold the date, and Google, Outlook and Apple calendars will add it automatically.</td></tr>' +
+    '<tr><td style="padding:26px 36px 0;font-size:15px;line-height:1.6;color:' + INK + '">' + (isPanel ? 'Every Bespoke Show session is run by student showrunners from the college. They will coordinate your pick-up and drop directly.<br><br>' : '') + 'The calendar invitation is attached to this email. Accept it to hold the date, and Google, Outlook and Apple calendars will add it automatically.</td></tr>' +
     '<tr><td style="padding:28px 36px 0"><div style="background:' + INK + ';padding:22px 24px;color:#ffffff"><div style="font-family:Georgia,serif;font-size:20px;font-style:italic;line-height:1.3">Real People. Real Perspectives.</div>' +
       '<div style="font-size:13px;line-height:1.6;color:#d9d2c4;margin-top:8px">The Bespoke Show brings working leaders onto college stages to talk about careers as they actually unfold, so students learn from people who have done the work.</div></div></td></tr>' +
     '<tr><td style="padding:24px 36px 32px;font-size:15px;line-height:1.6;color:' + INK + '">Warm regards,<br><b>Sid</b><br><span style="color:' + MUTED + '">The Bespoke Show</span><br>' +
       '<a href="mailto:hello@thebespokeshow.site" style="color:' + AMBER + ';text-decoration:none">hello@thebespokeshow.site</a> &nbsp;|&nbsp; +91 9900092156<br>' +
       '<a href="https://www.thebespokeshow.site" style="color:' + AMBER + ';text-decoration:none">thebespokeshow.site</a></td></tr>' +
-  '</table>' +
-  '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;font-family:Helvetica,Arial,sans-serif"><tr><td align="center" style="padding:22px 12px 4px;font-size:13px;line-height:1.9;color:' + MUTED + '">' +
+  '<tr><td align="center" style="padding:20px 36px 24px;border-top:1px solid ' + LINE + ';background:' + PAPER + ';font-size:13px;line-height:1.9;color:' + MUTED + '">' +
     '<a href="https://www.thebespokeshow.site/gallery" style="color:' + INK + ';text-decoration:none;font-weight:700">Watch past sessions</a> &nbsp;&middot;&nbsp; ' +
     '<a href="https://www.thebespokeshow.site/nominate" style="color:' + INK + ';text-decoration:none;font-weight:700">Nominate a speaker</a> &nbsp;&middot;&nbsp; ' +
     '<a href="https://www.thebespokeshow.site/host" style="color:' + INK + ';text-decoration:none;font-weight:700">Start a chapter</a> &nbsp;&middot;&nbsp; ' +
     '<a href="https://junior.thebespokeshow.site" style="color:' + INK + ';text-decoration:none;font-weight:700">TBS Junior</a>' +
-    '<br>&reg; The Bespoke Show is a registered trademark. Bengaluru, India.</td></tr></table>' +
+    '<br>&reg; The Bespoke Show is a registered trademark. Bengaluru, India.</td></tr>' +
+  '</table>' +
   '</td></tr></table></body></html>';
 }
 
