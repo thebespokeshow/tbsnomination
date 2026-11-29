@@ -128,9 +128,17 @@
     if (p.linkedin_url) links.push('<a href="' + esc(href(p.linkedin_url)) + '" target="_blank" rel="noopener">LinkedIn &#8599;</a>');
     if (p.phone) links.push('<a href="tel:' + esc(p.phone.replace(/\s+/g, '')) + '">' + esc(p.phone) + '</a>');
     if (p.email) links.push('<a href="mailto:' + esc(p.email) + '">' + esc(p.email) + '</a>');
-    return '<div class="cp-person"><b>' + esc(p.full_name) + '</b>' +
+    var initials = p.full_name.replace(/^(dr|mr|ms|mrs|prof)\.?\s+/i, '').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
+    var avatar = p.photo_url
+      ? '<img class="cp-ph" src="' + esc(p.photo_url) + '" alt="' + esc(p.full_name) + '" loading="lazy">'
+      : '<span class="cp-ph cp-ph-init">' + esc(initials) + '</span>';
+    if (p.photo_url) {
+      var fname = p.full_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.jpg';
+      links.push('<a href="' + esc(p.photo_url) + (p.photo_url.indexOf('?') < 0 ? '?' : '&') + 'download=' + encodeURIComponent(fname) + '">Download photo</a>');
+    }
+    return '<div class="cp-person">' + avatar + '<div class="cp-pbody"><b>' + esc(p.full_name) + '</b>' +
       (line ? '<div class="cp-role">' + esc(line) + '</div>' : '') +
-      (links.length ? '<div class="cp-contact">' + links.join('') + '</div>' : '') + '</div>';
+      (links.length ? '<div class="cp-contact">' + links.join('') + '</div>' : '') + '</div></div>';
   }
 
   function panelHtml(s) {

@@ -36,7 +36,10 @@
 .cp-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 8px 32px 24px; }
 .cp-group { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); font-weight: 600; margin: 22px 0 6px; }
 .cp-mod { font-size: 15px; color: var(--ink); padding: 10px 0 4px; }
-.cp-person { padding: 14px 0; border-top: 1px solid var(--border); }
+.cp-person { padding: 14px 0; border-top: 1px solid var(--border); display: flex; gap: 14px; align-items: flex-start; }
+.cp-pbody { min-width: 0; }
+.cp-ph { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; background: var(--border); }
+.cp-ph-init { display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px; color: var(--amber-dark); background: var(--surface-2, #f3ede2); border: 1px solid var(--border-strong); }
 .cp-person:first-of-type { border-top: 0; }
 .cp-person b { font-weight: 600; }
 .cp-role { font-size: 14px; color: var(--ink-2); }
