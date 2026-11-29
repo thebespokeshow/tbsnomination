@@ -8,7 +8,7 @@ module.exports = async function handler(req, res) {
     const me = await requireAdmin(req);
     const [ch, se, pa] = await Promise.all([
       db().from('chapters').select('id, name').order('name'),
-      db().from('sessions').select('id, chapter_id, number, topic, session_date').order('number'),
+      db().from('sessions').select('id, chapter_id, number, topic, session_date, start_time, venue, invites_sent_at').order('number'),
       db().from('panelists').select('id, session_id, full_name, title, company, photo_url, sort_order').order('sort_order'),
     ]);
     for (const r of [ch, se, pa]) if (r.error) throw r.error;

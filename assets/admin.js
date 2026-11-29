@@ -26,6 +26,11 @@
       ss.forEach(function (s) {
         var ps = data.panelists.filter(function (p) { return p.session_id === s.id; });
         out += '<h3 style="margin:22px 0 4px">Session ' + s.number + ' &middot; ' + esc(s.topic) + '</h3>';
+        if (s.session_date && s.session_date >= new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })) {
+          out += '<div class="cp-contact" data-sid="' + s.id + '" style="margin:6px 0 10px"><button type="button" class="btn btn-outline cp-inv">' +
+            (s.invites_sent_at ? 'Send update to everyone' : 'Send calendar invitations') + '</button><span class="cp-up-status"></span>' +
+            (s.invites_sent_at ? '<span style="color:var(--ink-3);font-size:13px">Sent ' + esc(new Date(s.invites_sent_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</span>' : '') + '</div>';
+        }
         if (!ps.length) out += '<div class="cp-empty">No panellists yet.</div>';
         ps.forEach(function (p) {
           var line = [p.title, p.company].filter(Boolean).join(' · ');
@@ -41,6 +46,22 @@
       out += '</section>';
     });
     $('admin-list').innerHTML = out;
+    Array.prototype.forEach.call(document.querySelectorAll('.cp-inv'), function (btn) {
+      var box = btn.parentNode, sid = box.getAttribute('data-sid'), st = box.querySelector('.cp-up-status');
+      btn.addEventListener('click', async function () {
+        st.textContent = 'Checking…'; btn.disabled = true;
+        try {
+          var pv = await api('/api/admin-invite', { sessionId: sid, preview: true });
+          var list = pv.recipients.map(function (r) { return '• ' + r.name + ' <' + r.email + '>'; }).join('\n');
+          var warn = pv.noEmail.length ? '\n\nNo email yet (will be skipped): ' + pv.noEmail.join(', ') : '';
+          if (!confirm((pv.update ? 'Send the UPDATED invitation to:\n\n' : 'Send the invitation to:\n\n') + list + warn)) { st.textContent = ''; btn.disabled = false; return; }
+          st.textContent = 'Sending…';
+          var r = await api('/api/admin-invite', { sessionId: sid });
+          st.textContent = 'Sent to ' + r.sent + (r.failed.length ? '. Failed: ' + r.failed.join(', ') : '.');
+          btn.disabled = false;
+        } catch (err) { st.textContent = err.message || 'Failed.'; btn.disabled = false; }
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll('.cp-person[data-pid]'), function (row) {
       var pid = row.getAttribute('data-pid'), st = row.querySelector('.cp-up-status');
       row.querySelector('input[type=file]').addEventListener('change', async function (e) {
