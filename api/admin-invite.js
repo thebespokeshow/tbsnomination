@@ -31,6 +31,60 @@ function buildIcs(o) {
   return L.map(fold).join('\r\n') + '\r\n';
 }
 
+
+const AMBER = '#b9751c', INK = '#1d1b18', MUTED = '#6b655c', LINE = '#e6dfd2', PAPER = '#f6f3ec';
+
+function greetName(n) {
+  const m = String(n).match(/^(dr|prof)\.?\s+(\S+)/i);
+  return m ? (m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase() + '. ' + m[2]) : String(n).split(' ')[0];
+}
+
+function buildHtml(o) {
+  const { r, s, chapter, panel, when, isUpdate } = o;
+  const college = chapter ? chapter.name : 'the college';
+  const isPanel = r.kind === 'panel';
+  const intro = isUpdate
+    ? 'The details for this session have been updated. Your calendar will refresh once you accept the attached invitation.'
+    : isPanel
+      ? 'Thank you for agreeing to join us. We are delighted to have you on the panel, and your experience is exactly what these students need to hear.'
+      : 'The next Bespoke Show session at ' + esc(college) + ' is confirmed. Here are the details.';
+  const rows = panel.map((p) => {
+    const line = [p.title, p.company].filter(Boolean).join(' · ');
+    const img = p.photo_url
+      ? '<img src="' + esc(p.photo_url) + '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid ' + LINE + '">'
+      : '<div style="width:56px;height:56px;border-radius:50%;background:' + PAPER + ';border:1px solid ' + LINE + ';text-align:center;line-height:56px;font-weight:700;color:' + AMBER + ';font-size:16px">' + esc(p.full_name.replace(/^(dr|mr|ms|mrs|prof)\.?\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w.charAt(0).toUpperCase()).join('')) + '</div>';
+    return '<tr><td width="72" valign="top" style="padding:10px 0">' + img + '</td><td valign="middle" style="padding:10px 0"><div style="font-size:16px;font-weight:700;color:' + INK + '">' + esc(p.full_name) + '</div>' +
+      (line ? '<div style="font-size:14px;color:' + MUTED + ';line-height:1.4">' + esc(line) + '</div>' : '') + '</td></tr>';
+  }).join('');
+  const detail = (label, value) => '<tr><td style="padding:6px 0;width:90px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:' + AMBER + ';font-weight:700" valign="top">' + label + '</td><td style="padding:6px 0;font-size:16px;color:' + INK + '" valign="top">' + value + '</td></tr>';
+
+  return '<!doctype html><html><body style="margin:0;padding:0;background:' + PAPER + '">' +
+  '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:' + PAPER + ';padding:24px 12px"><tr><td align="center">' +
+  '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid ' + LINE + ';font-family:Helvetica,Arial,sans-serif">' +
+    '<tr><td style="padding:28px 36px 0"><img src="https://www.thebespokeshow.site/images/tbs-logo.png" height="44" alt="The Bespoke Show" style="display:block;height:44px;width:auto;border:0"></td></tr>' +
+    '<tr><td style="padding:28px 36px 0"><div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:' + AMBER + ';font-weight:700">' + (isUpdate ? 'Session update' : "You're invited") + ' · ' + esc(college) + '</div>' +
+      '<div style="font-family:Georgia,Times,serif;font-size:30px;line-height:1.22;color:' + INK + ';font-weight:700;margin-top:12px">' + esc(s.topic) + '</div></td></tr>' +
+    '<tr><td style="padding:18px 36px 0;font-size:16px;line-height:1.6;color:' + INK + '">Hello ' + esc(greetName(r.name)) + ',<br><br>' + intro + '</td></tr>' +
+    '<tr><td style="padding:22px 36px 0"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-top:1px solid ' + LINE + ';border-bottom:1px solid ' + LINE + ';padding:10px 0">' +
+      detail('When', esc(when)) + detail('Where', s.venue ? esc(s.venue) : 'Venue to be confirmed by the college') + (s.moderator_name ? detail('Moderator', esc(s.moderator_name) + (s.moderator_role ? ', ' + esc(s.moderator_role) : '')) : '') +
+    '</table></td></tr>' +
+    (rows ? '<tr><td style="padding:26px 36px 0"><div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:' + AMBER + ';font-weight:700;padding-bottom:6px">On the panel</div><table role="presentation" width="100%" cellspacing="0" cellpadding="0">' + rows + '</table></td></tr>' : '') +
+    '<tr><td style="padding:26px 36px 0;font-size:15px;line-height:1.6;color:' + INK + '">The calendar invitation is attached to this email. Accept it to hold the date, and Google, Outlook and Apple calendars will add it automatically.</td></tr>' +
+    '<tr><td style="padding:28px 36px 0"><div style="background:' + INK + ';padding:22px 24px;color:#ffffff"><div style="font-family:Georgia,serif;font-size:20px;font-style:italic;line-height:1.3">Real People. Real Perspectives.</div>' +
+      '<div style="font-size:13px;line-height:1.6;color:#d9d2c4;margin-top:8px">The Bespoke Show brings working leaders onto college stages to talk about careers as they actually unfold, so students learn from people who have done the work.</div></div></td></tr>' +
+    '<tr><td style="padding:24px 36px 32px;font-size:15px;line-height:1.6;color:' + INK + '">Warm regards,<br><b>Sid</b><br><span style="color:' + MUTED + '">The Bespoke Show</span><br>' +
+      '<a href="mailto:hello@thebespokeshow.site" style="color:' + AMBER + ';text-decoration:none">hello@thebespokeshow.site</a> &nbsp;|&nbsp; +91 9900092156<br>' +
+      '<a href="https://www.thebespokeshow.site" style="color:' + AMBER + ';text-decoration:none">thebespokeshow.site</a></td></tr>' +
+  '</table>' +
+  '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;font-family:Helvetica,Arial,sans-serif"><tr><td align="center" style="padding:22px 12px 4px;font-size:13px;line-height:1.9;color:' + MUTED + '">' +
+    '<a href="https://www.thebespokeshow.site/gallery" style="color:' + INK + ';text-decoration:none;font-weight:700">Watch past sessions</a> &nbsp;&middot;&nbsp; ' +
+    '<a href="https://www.thebespokeshow.site/nominate" style="color:' + INK + ';text-decoration:none;font-weight:700">Nominate a speaker</a> &nbsp;&middot;&nbsp; ' +
+    '<a href="https://www.thebespokeshow.site/host" style="color:' + INK + ';text-decoration:none;font-weight:700">Start a chapter</a> &nbsp;&middot;&nbsp; ' +
+    '<a href="https://junior.thebespokeshow.site" style="color:' + INK + ';text-decoration:none;font-weight:700">TBS Junior</a>' +
+    '<br>&reg; The Bespoke Show is a registered trademark. Bengaluru, India.</td></tr></table>' +
+  '</td></tr></table></body></html>';
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return send(res, 405, { error: 'Use POST.' }); }
   try {
@@ -46,16 +100,16 @@ module.exports = async function handler(req, res) {
     const [{ data: chapter }, { data: members }, { data: panel }] = await Promise.all([
       db().from('chapters').select('name').eq('id', s.chapter_id).maybeSingle(),
       db().from('chapter_members').select('email, full_name, role').eq('chapter_id', s.chapter_id).in('role', ['president', 'faculty_advisor', 'dean']),
-      db().from('panelists').select('full_name, title, company, email, sort_order').eq('session_id', s.id).order('sort_order'),
+      db().from('panelists').select('full_name, title, company, email, photo_url, sort_order').eq('session_id', s.id).order('sort_order'),
     ]);
 
     const seen = new Set(), to = [];
-    const add = (email, name) => { const e = String(email || '').trim().toLowerCase(); if (e && !seen.has(e)) { seen.add(e); to.push({ email: e, name: name || e }); } };
-    (panel || []).forEach((p) => add(p.email, p.full_name));
-    (members || []).forEach((m) => add(m.email, m.full_name));
+    const add = (email, name, kind) => { const e = String(email || '').trim().toLowerCase(); if (e && !seen.has(e)) { seen.add(e); to.push({ email: e, name: name || e, kind }); } };
+    (panel || []).forEach((p) => add(p.email, p.full_name, 'panel'));
+    (members || []).forEach((m) => add(m.email, m.full_name, 'college'));
     const noEmail = (panel || []).filter((p) => !p.email).map((p) => p.full_name);
 
-    if (b.test) { to.length = 0; to.push({ email: me.email, name: 'Sid' }); }
+    if (b.test) { to.length = 0; to.push({ email: me.email, name: 'Sid', kind: 'panel' }); }
     if (b.preview) return send(res, 200, { recipients: to, noEmail, update: !!s.invites_sent_at });
     if (!to.length) throw httpErr(400, 'No recipients with an email yet.');
     if (!process.env.RESEND_API_KEY) throw httpErr(500, 'Email is not configured.');
@@ -74,12 +128,7 @@ module.exports = async function handler(req, res) {
     let sent = 0; const failed = [];
     for (const r of to) {
       const ics = buildIcs({ uid, seq, start, end, summary, description, venue: s.venue || 'Venue to be confirmed by the college', name: r.name, email: r.email });
-      const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#222">' +
-        '<p>Hello ' + esc(r.name.split(' ')[0] === 'Dr.' ? r.name.split(' ').slice(0, 2).join(' ') : r.name.split(' ')[0]) + ',</p>' +
-        '<p>' + (isUpdate ? 'The details for this session have been updated. ' : 'You are invited to ') + (isUpdate ? '' : 'The Bespoke Show session at ' + esc(chapter ? chapter.name : 'the college') + '.') + '</p>' +
-        '<p><b>' + esc(s.topic) + '</b><br>' + esc(when) + (s.venue ? '<br>' + esc(s.venue) : '') + '</p>' +
-        '<p>The calendar invitation is attached. Accept it to add the session to your calendar.</p>' +
-        '<p>Sid<br>The Bespoke Show<br>hello@thebespokeshow.site | +91 9900092156</p></div>';
+      const html = buildHtml({ r, s, chapter, panel: panel || [], when, isUpdate, test: !!b.test });
       const resp = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
