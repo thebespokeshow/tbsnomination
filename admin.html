@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBS Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.thebespokeshow.site/admin">
+<link rel="icon" href="/images/tbs-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/chapter.css">
+<script src="/assets/config.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <a href="/" class="tbs-logo"><img src="/images/tbs-logo.png" alt="The Bespoke Show"></a>
+  <div class="nav-links">
+    <a href="/" class="x-hide-m">Home</a>
+    <a href="/gallery" class="x-hide-m">Gallery</a>
+    <a href="/host">Start a Chapter</a>
+    <a href="https://junior.thebespokeshow.site">Junior &#8599;</a>
+    <a href="/nominate" class="cta">Nominate<span class="long"> a Speaker</span></a>
+  </div>
+</nav>
+
+<main>
+  <section id="v-loading" class="cp-wrap cp-center">Loading&hellip;</section>
+
+  <section id="v-login" class="cp-login" hidden>
+    <div class="cp-card">
+      <div class="eyebrow">TBS admin</div>
+      <h1>Admin sign in</h1>
+      <div id="step-email">
+        <p class="cp-lead">Enter your TBS admin email. We will send you a 6-digit code.</p>
+        <form id="form-email">
+          <div class="fg"><label for="in-email">Email</label><input id="in-email" type="email" autocomplete="email" required></div>
+          <button id="btn-email" type="submit" class="btn-submit">Send me a code</button>
+        </form>
+      </div>
+      <div id="step-code" hidden>
+        <p class="cp-lead">We sent a code to <strong id="code-to"></strong>.</p>
+        <form id="form-code">
+          <div class="fg"><label for="in-code">6-digit code</label><input id="in-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></div>
+          <button id="btn-code" type="submit" class="btn-submit">Sign in</button>
+        </form>
+        <div class="cp-links"><button type="button" id="btn-change">Use a different email</button></div>
+      </div>
+      <div id="login-msg" class="cp-msg" role="status"></div>
+    </div>
+  </section>
+
+  <div id="v-app" class="cp-wrap" hidden>
+    <div class="cp-bar"><span>Signed in as <strong id="who"></strong></span><button type="button" id="signout">Sign out</button></div>
+    <div class="cp-hero"><div class="eyebrow">TBS admin</div><h1>Panellist photos</h1>
+      <p class="cp-sub">Choose a photo for each panellist. It is cropped to a square automatically. Colleges see it on their portal and can download it.</p></div>
+    <div id="admin-list"></div>
+  </div>
+</main>
+
+<div class="footer-outer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <a href="/" class="tbs-logo tbs-logo-lg"><img src="/images/tbs-logo.png" alt="The Bespoke Show"></a>
+      <div class="footer-tm">&reg; The Bespoke Show is a registered trademark.</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact"><a href="mailto:hello@thebespokeshow.site">hello@thebespokeshow.site</a></div>
+      <div class="footer-contact"><a href="tel:+919900092156">+91 99000 92156</a></div>
+      <div class="footer-season">Real People. Real Perspectives.</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>
