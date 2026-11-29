@@ -28,7 +28,7 @@
         out += '<h3 style="margin:22px 0 4px">Session ' + s.number + ' &middot; ' + esc(s.topic) + '</h3>';
         if (s.session_date && s.session_date >= new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })) {
           out += '<div class="cp-contact" data-sid="' + s.id + '" style="margin:6px 0 10px"><button type="button" class="btn btn-outline cp-inv">' +
-            (s.invites_sent_at ? 'Send update to everyone' : 'Send calendar invitations') + '</button><span class="cp-up-status"></span>' +
+            (s.invites_sent_at ? 'Send update to everyone' : 'Send calendar invitations') + '</button><button type="button" class="cp-inv-test" style="background:none;border:0;color:var(--amber-dark);cursor:pointer;font:inherit">Send test to me</button><span class="cp-up-status"></span>' +
             (s.invites_sent_at ? '<span style="color:var(--ink-3);font-size:13px">Sent ' + esc(new Date(s.invites_sent_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</span>' : '') + '</div>';
         }
         if (!ps.length) out += '<div class="cp-empty">No panellists yet.</div>';
@@ -60,6 +60,14 @@
           st.textContent = 'Sent to ' + r.sent + (r.failed.length ? '. Failed: ' + r.failed.join(', ') : '.');
           btn.disabled = false;
         } catch (err) { st.textContent = err.message || 'Failed.'; btn.disabled = false; }
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.cp-inv-test'), function (btn) {
+      var box = btn.parentNode, sid = box.getAttribute('data-sid'), st = box.querySelector('.cp-up-status');
+      btn.addEventListener('click', async function () {
+        st.textContent = 'Sending test…';
+        try { var r = await api('/api/admin-invite', { sessionId: sid, test: true }); st.textContent = r.sent ? 'Test sent to you.' : 'Test failed.'; }
+        catch (err) { st.textContent = err.message || 'Failed.'; }
       });
     });
     Array.prototype.forEach.call(document.querySelectorAll('.cp-person[data-pid]'), function (row) {

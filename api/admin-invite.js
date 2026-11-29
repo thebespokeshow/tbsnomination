@@ -34,14 +34,13 @@ function buildIcs(o) {
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return send(res, 405, { error: 'Use POST.' }); }
   try {
-    await requireAdmin(req);
+    const me = await requireAdmin(req);
     const b = req.body || {};
     const { data: s } = await db().from('sessions').select('*').eq('id', String(b.sessionId || '')).maybeSingle();
     if (!s) throw httpErr(404, 'Session not found.');
     const missing = [];
     if (!s.session_date) missing.push('date');
     if (!s.start_time) missing.push('start time');
-    if (!s.venue) missing.push('venue');
     if (missing.length) throw httpErr(400, 'Set the ' + missing.join(', ') + ' first.');
 
     const [{ data: chapter }, { data: members }, { data: panel }] = await Promise.all([
@@ -56,11 +55,12 @@ module.exports = async function handler(req, res) {
     (members || []).forEach((m) => add(m.email, m.full_name));
     const noEmail = (panel || []).filter((p) => !p.email).map((p) => p.full_name);
 
+    if (b.test) { to.length = 0; to.push({ email: me.email, name: 'Sid' }); }
     if (b.preview) return send(res, 200, { recipients: to, noEmail, update: !!s.invites_sent_at });
     if (!to.length) throw httpErr(400, 'No recipients with an email yet.');
     if (!process.env.RESEND_API_KEY) throw httpErr(500, 'Email is not configured.');
 
-    const isUpdate = !!s.invites_sent_at;
+    const isUpdate = !b.test && !!s.invites_sent_at;
     const uid = s.calendar_uid || (crypto.randomUUID() + '@thebespokeshow.site');
     const seq = isUpdate ? (s.calendar_seq || 0) + 1 : (s.calendar_seq || 0);
     const start = istToDate(s.session_date, s.start_time);
@@ -73,11 +73,11 @@ module.exports = async function handler(req, res) {
 
     let sent = 0; const failed = [];
     for (const r of to) {
-      const ics = buildIcs({ uid, seq, start, end, summary, description, venue: s.venue, name: r.name, email: r.email });
+      const ics = buildIcs({ uid, seq, start, end, summary, description, venue: s.venue || 'Venue to be confirmed by the college', name: r.name, email: r.email });
       const html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.55;color:#222">' +
         '<p>Hello ' + esc(r.name.split(' ')[0] === 'Dr.' ? r.name.split(' ').slice(0, 2).join(' ') : r.name.split(' ')[0]) + ',</p>' +
         '<p>' + (isUpdate ? 'The details for this session have been updated. ' : 'You are invited to ') + (isUpdate ? '' : 'The Bespoke Show session at ' + esc(chapter ? chapter.name : 'the college') + '.') + '</p>' +
-        '<p><b>' + esc(s.topic) + '</b><br>' + esc(when) + '<br>' + esc(s.venue) + '</p>' +
+        '<p><b>' + esc(s.topic) + '</b><br>' + esc(when) + (s.venue ? '<br>' + esc(s.venue) : '') + '</p>' +
         '<p>The calendar invitation is attached. Accept it to add the session to your calendar.</p>' +
         '<p>Sid<br>The Bespoke Show<br>hello@thebespokeshow.site | +91 9900092156</p></div>';
       const resp = await fetch('https://api.resend.com/emails', {
@@ -85,7 +85,7 @@ module.exports = async function handler(req, res) {
         headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           from: FROM, to: [r.email], reply_to: ORGANIZER,
-          subject: (isUpdate ? 'Updated: ' : 'Invitation: ') + summary,
+          subject: (b.test ? 'TEST: ' : isUpdate ? 'Updated: ' : 'Invitation: ') + summary,
           html,
           attachments: [{ filename: 'invite.ics', content: Buffer.from(ics).toString('base64'), content_type: 'text/calendar; charset=UTF-8; method=REQUEST' }],
         }),
@@ -93,7 +93,7 @@ module.exports = async function handler(req, res) {
       if (resp.ok) sent++; else { failed.push(r.email); console.error('[invite]', resp.status, await resp.text().catch(() => '')); }
       await new Promise((ok) => setTimeout(ok, 600));
     }
-    if (sent) await db().from('sessions').update({ calendar_uid: uid, calendar_seq: seq, invites_sent_at: new Date().toISOString() }).eq('id', s.id);
+    if (sent && !b.test) await db().from('sessions').update({ calendar_uid: uid, calendar_seq: seq, invites_sent_at: new Date().toISOString() }).eq('id', s.id);
     send(res, 200, { sent, failed, update: isUpdate });
   } catch (err) { fail(res, err); }
 };
