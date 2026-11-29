@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var ROLE = { president: 'Chapter President', faculty_advisor: 'Faculty Advisor', showrunner: 'Showrunner' };
+  var ROLE = { president: 'Chapter President', faculty_advisor: 'Faculty Advisor', dean: 'Dean', showrunner: 'Showrunner' };
   var sb = null;
   var state = { chapter: null, members: [], sessions: [], uploads: [], openIds: null };
   var busy = false;
@@ -108,6 +108,9 @@
     state.members = res[1].data;
     state.sessions = res[2].data;
     state.uploads = res[3].data;
+    var myEmail = (s.data.session.user.email || '').toLowerCase();
+    var me = state.members.find(function (m) { return (m.email || '').toLowerCase() === myEmail; });
+    if (me) $('who').textContent = me.full_name + ' \u00b7 ' + ROLE[me.role];
     render();
     show('app');
   }
@@ -171,7 +174,7 @@
 
     // hero
     var team = [];
-    ['president', 'faculty_advisor'].forEach(function (r) {
+    ['president', 'faculty_advisor', 'dean'].forEach(function (r) {
       var names = state.members.filter(function (m) { return m.role === r; }).map(function (m) { return m.full_name; });
       team.push('<span>' + ROLE[r] + ': ' + (names.length ? esc(names.join(', ')) : '<em style="color:var(--ink-3)">to be appointed</em>') + '</span>');
     });
