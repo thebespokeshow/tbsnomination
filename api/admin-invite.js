@@ -112,12 +112,20 @@ module.exports = async function handler(req, res) {
     (members || []).forEach((m) => add(m.email, m.full_name, 'college'));
     const noEmail = (panel || []).filter((p) => !p.email).map((p) => p.full_name);
 
+    const updateAll = !!b.updateAll && !b.test;
     if (b.test) { to.length = 0; to.push({ email: me.email, name: 'Sid', kind: 'panel' }); }
-    if (b.preview) return send(res, 200, { recipients: to, noEmail, update: !!s.invites_sent_at });
-    if (!to.length) throw httpErr(400, 'No recipients with an email yet.');
+    else if (!updateAll) {
+      // Default: only people who have not been invited to this session yet.
+      const { data: done, error: dErr } = await db().from('session_invites').select('email').eq('session_id', s.id);
+      if (dErr) throw httpErr(500, 'Invitation tracking is not set up yet.');
+      const had = new Set((done || []).map((x) => String(x.email).toLowerCase()));
+      for (let i = to.length - 1; i >= 0; i--) if (had.has(to[i].email)) to.splice(i, 1);
+    }
+    if (b.preview) return send(res, 200, { recipients: to, noEmail, update: updateAll });
+    if (!to.length) throw httpErr(400, 'Everyone with an email has already been invited.');
     if (!process.env.RESEND_API_KEY) throw httpErr(500, 'Email is not configured.');
 
-    const isUpdate = !b.test && !!s.invites_sent_at;
+    const isUpdate = updateAll;
     const uid = s.calendar_uid || (crypto.randomUUID() + '@thebespokeshow.site');
     const seq = isUpdate ? (s.calendar_seq || 0) + 1 : (s.calendar_seq || 0);
     const start = istToDate(s.session_date, s.start_time);
@@ -142,7 +150,7 @@ module.exports = async function handler(req, res) {
           attachments: [{ filename: 'invite.ics', content: Buffer.from(ics).toString('base64'), content_type: 'text/calendar; charset=UTF-8; method=REQUEST' }],
         }),
       });
-      if (resp.ok) sent++; else { failed.push(r.email); console.error('[invite]', resp.status, await resp.text().catch(() => '')); }
+      if (resp.ok) { sent++; if (!b.test) await db().from('session_invites').upsert({ session_id: s.id, email: r.email, sent_at: new Date().toISOString() }, { onConflict: 'session_id,email' }); } else { failed.push(r.email); console.error('[invite]', resp.status, await resp.text().catch(() => '')); }
       await new Promise((ok) => setTimeout(ok, 600));
     }
     if (sent && !b.test) await db().from('sessions').update({ calendar_uid: uid, calendar_seq: seq, invites_sent_at: new Date().toISOString() }).eq('id', s.id);

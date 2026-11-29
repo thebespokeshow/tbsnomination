@@ -28,7 +28,8 @@
         out += '<h3 style="margin:22px 0 4px">Session ' + s.number + ' &middot; ' + esc(s.topic) + '</h3>';
         if (s.session_date && s.session_date >= new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' })) {
           out += '<div class="cp-contact" data-sid="' + s.id + '" style="margin:6px 0 10px"><button type="button" class="btn btn-outline cp-inv">' +
-            (s.invites_sent_at ? 'Send update to everyone' : 'Send calendar invitations') + '</button><button type="button" class="cp-inv-test" style="background:none;border:0;color:var(--amber-dark);cursor:pointer;font:inherit">Send test to me</button><span class="cp-up-status"></span>' +
+            (s.invites_sent_at ? 'Invite new people' : 'Send calendar invitations') + '</button>' +
+            (s.invites_sent_at ? '<button type="button" class="cp-inv cp-inv-all" style="background:none;border:0;color:var(--amber-dark);cursor:pointer;font:inherit">Resend update to everyone</button>' : '') + '<button type="button" class="cp-inv-test" style="background:none;border:0;color:var(--amber-dark);cursor:pointer;font:inherit">Send test to me</button><span class="cp-up-status"></span>' +
             (s.invites_sent_at ? '<span style="color:var(--ink-3);font-size:13px">Sent ' + esc(new Date(s.invites_sent_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })) + '</span>' : '') + '</div>';
         }
         if (!ps.length) out += '<div class="cp-empty">No panellists yet.</div>';
@@ -51,14 +52,17 @@
       btn.addEventListener('click', async function () {
         st.textContent = 'Checking…'; btn.disabled = true;
         try {
-          var pv = await api('/api/admin-invite', { sessionId: sid, preview: true });
+          var all = btn.classList.contains('cp-inv-all');
+          var pv = await api('/api/admin-invite', { sessionId: sid, preview: true, updateAll: all });
+          if (!pv.recipients.length) { st.textContent = 'Everyone with an email has already been invited.'; btn.disabled = false; return; }
           var list = pv.recipients.map(function (r) { return '• ' + r.name + ' <' + r.email + '>'; }).join('\n');
           var warn = pv.noEmail.length ? '\n\nNo email yet (will be skipped): ' + pv.noEmail.join(', ') : '';
           if (!confirm((pv.update ? 'Send the UPDATED invitation to:\n\n' : 'Send the invitation to:\n\n') + list + warn)) { st.textContent = ''; btn.disabled = false; return; }
           st.textContent = 'Sending…';
-          var r = await api('/api/admin-invite', { sessionId: sid });
+          var r = await api('/api/admin-invite', { sessionId: sid, updateAll: all });
           st.textContent = 'Sent to ' + r.sent + (r.failed.length ? '. Failed: ' + r.failed.join(', ') : '.');
           btn.disabled = false;
+          data.sessions.forEach(function (x) { if (x.id === sid && r.sent) x.invites_sent_at = new Date().toISOString(); });
         } catch (err) { st.textContent = err.message || 'Failed.'; btn.disabled = false; }
       });
     });
