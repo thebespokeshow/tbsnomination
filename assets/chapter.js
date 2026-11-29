@@ -165,6 +165,26 @@
       '</form></details>';
   }
 
+  function rowHtml(s, upcoming, defaultOpen) {
+    var c = counts(s.id), np = (s.panelists || []).length;
+    var isOpen = state.openIds ? state.openIds.indexOf(s.id) !== -1 : defaultOpen;
+    var chips = upcoming
+      ? '<span class="cp-chip">Upcoming</span>'
+      : '<span class="cp-chip ' + (c.video ? 'ok' : 'warn') + '">' + (c.video ? 'Video ✓' : 'Video needed') + '</span><span class="cp-chip">' + c.photo + ' photos</span>';
+    var soon = 'Opens after the session';
+    return '<details class="cp-row" data-sid="' + esc(s.id) + '"' + (isOpen ? ' open' : '') + '><summary>' +
+      '<span class="cp-no">' + String(s.number).padStart(2, '0') + '</span>' +
+      '<span class="cp-title"><b>' + esc(s.topic) + '</b><span>' + esc(fmtShort(s.session_date)) + ' · ' + np + ' panellist' + (np === 1 ? '' : 's') + (s.moderator_name ? ' · Moderator: ' + esc(s.moderator_name) : '') + '</span></span>' +
+      '<span class="cp-chips">' + chips + '</span>' +
+      '<svg class="cp-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>' +
+      '<div class="cp-body"><div>' + modHtml(s) + panelHtml(s) + editHtml(s) + '</div>' +
+      '<div><div class="cp-group">Recordings &amp; photos</div>' +
+      '<div class="cp-media-row"><b>Session video</b>' + (upcoming ? soon : (c.video ? 'Uploaded ✓' : 'Not uploaded yet')) + upBtn(s.id, 'video', c.video ? 'Replace video' : 'Choose video', false, (c.video || upcoming) ? 'btn-outline' : 'btn-primary', upcoming) + '</div>' +
+      '<div class="cp-media-row"><b>Extra clips <span style="font-weight:400;color:var(--ink-3)">(optional)</span></b>' + (upcoming ? soon : c.clip + ' uploaded') + upBtn(s.id, 'clip', 'Add clips', true, 'btn-outline', upcoming) + '</div>' +
+      '<div class="cp-media-row"><b>Photos</b>' + (upcoming ? soon : c.photo + ' uploaded') + upBtn(s.id, 'photo', 'Select photos', true, 'btn-outline', upcoming) + '</div>' +
+      '<div class="cp-up-status" id="st-' + esc(s.id) + '" role="status"></div></div></div></details>';
+  }
+
   function render() {
     var today = todayISO();
     var past = [], next = [];
@@ -191,32 +211,19 @@
     // next session
     var n = next[0], html;
     if (!n) {
-      html = '<div class="cp-box"><div class="cp-empty">No session is scheduled yet. Your chapter team and TBS fix the next date together.</div></div>';
+      html = '<div class="cp-list"><div class="cp-empty" style="border-top:1px solid var(--border-strong);border-bottom:1px solid var(--border-strong);padding:24px 0">No session is scheduled yet. Your chapter team and TBS fix the next date together.</div></div>';
       $('next-title').textContent = 'Next session';
       $('next-sub').textContent = '';
     } else {
       $('next-title').textContent = 'Session ' + n.number + (n.session_date ? ' · ' + fmtDate(n.session_date) : ' · Date to be confirmed');
       $('next-sub').textContent = [fmtTime(n.start_time), n.duration_min ? n.duration_min + ' minutes' : '', n.venue].filter(Boolean).join(' · ') || 'Time and venue to be added';
-      html = '<div class="cp-box"><div class="cp-group" style="margin-top:22px">Topic</div><div class="cp-mod"><b>' + esc(n.topic) + '</b></div>' +
-        modHtml(n) + panelHtml(n) + editHtml(n) + '</div>';
+      html = '<div class="cp-list">' + rowHtml(n, true, true) + '</div>';
     }
     $('next').innerHTML = html;
 
     // past
     $('past').innerHTML = past.length ? past.map(function (s) {
-      var c = counts(s.id), np = (s.panelists || []).length;
-      var isOpen = state.openIds ? state.openIds.indexOf(s.id) !== -1 : (s === past[0] && !c.video);
-      return '<details class="cp-row" data-sid="' + esc(s.id) + '"' + (isOpen ? ' open' : '') + '><summary>' +
-        '<span class="cp-no">' + String(s.number).padStart(2, '0') + '</span>' +
-        '<span class="cp-title"><b>' + esc(s.topic) + '</b><span>' + esc(fmtShort(s.session_date)) + ' · ' + np + ' panellist' + (np === 1 ? '' : 's') + (s.moderator_name ? ' · Moderator: ' + esc(s.moderator_name) : '') + '</span></span>' +
-        '<span class="cp-chips"><span class="cp-chip ' + (c.video ? 'ok' : 'warn') + '">' + (c.video ? 'Video ✓' : 'Video needed') + '</span><span class="cp-chip">' + c.photo + ' photos</span></span>' +
-        '<svg class="cp-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>' +
-        '<div class="cp-body"><div>' + modHtml(s) + panelHtml(s) + editHtml(s) + '</div>' +
-        '<div><div class="cp-group">Recordings &amp; photos</div>' +
-        '<div class="cp-media-row"><b>Session video</b>' + (c.video ? 'Uploaded \u2713' : 'Not uploaded yet') + upBtn(s.id, 'video', c.video ? 'Replace video' : 'Choose video', false, c.video ? 'btn-outline' : 'btn-primary') + '</div>' +
-        '<div class="cp-media-row"><b>Extra clips <span style="font-weight:400;color:var(--ink-3)">(optional)</span></b>' + c.clip + ' uploaded' + upBtn(s.id, 'clip', 'Add clips', true, 'btn-outline') + '</div>' +
-        '<div class="cp-media-row"><b>Photos</b>' + c.photo + ' uploaded' + upBtn(s.id, 'photo', 'Select photos', true, 'btn-outline') + '</div>' +
-        '<div class="cp-up-status" id="st-' + esc(s.id) + '" role="status"></div></div></div></details>';
+      return rowHtml(s, false, s === past[0] && !counts(s.id).video);
     }).join('') : '<div class="cp-empty">Your sessions will appear here once they are held.</div>';
 
     wireEdit();
@@ -251,9 +258,9 @@
   }
 
   /* ── Uploads (browser sends files straight to Google Drive) ── */
-  function upBtn(sid, kind, label, multi, cls) {
-    return '<div><label class="btn ' + cls + ' cp-up">' + esc(label) +
-      '<input type="file" data-sid="' + esc(sid) + '" data-kind="' + kind + '" accept="' + (kind === 'photo' ? 'image/*' : 'video/*') + '"' + (multi ? ' multiple' : '') + ' hidden></label></div>';
+  function upBtn(sid, kind, label, multi, cls, disabled) {
+    return '<div><label class="btn ' + cls + ' cp-up' + (disabled ? ' disabled' : '') + '">' + esc(label) +
+      '<input type="file" data-sid="' + esc(sid) + '" data-kind="' + kind + '" accept="' + (kind === 'photo' ? 'image/*' : 'video/*') + '"' + (multi ? ' multiple' : '') + (disabled ? ' disabled' : '') + ' hidden></label></div>';
   }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   async function authHeader() {
