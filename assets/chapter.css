@@ -70,6 +70,12 @@ details.cp-edit > summary { display: block; padding: 0; font-size: 13px; font-we
 .cp-edit-form .cp-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .cp-edit-form .btn { padding: 11px 24px; }
 
+/* uploads */
+.cp-up { cursor: pointer; margin-top: 10px; padding: 10px 20px; }
+.cp-up-status { font-size: 13px; line-height: 1.55; margin-top: 14px; color: var(--ink-2); }
+.cp-up-status.ok { color: #2F6B3B; }
+.cp-up-status.err { color: #9b2335; }
+
 .cp-foot { margin: 56px 0 96px; font-size: 14px; color: var(--ink-3); }
 
 @media (max-width: 900px) {

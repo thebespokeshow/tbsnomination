@@ -3,7 +3,8 @@
 
   var ROLE = { president: 'Chapter President', faculty_advisor: 'Faculty Advisor', showrunner: 'Showrunner' };
   var sb = null;
-  var state = { chapter: null, members: [], sessions: [], uploads: [] };
+  var state = { chapter: null, members: [], sessions: [], uploads: [], openIds: null };
+  var busy = false;
 
   function $(id) { return document.getElementById(id); }
   function esc(v) {
@@ -88,8 +89,9 @@
   }
 
   /* ── Data ── */
-  async function load() {
-    show('loading');
+  async function load(silent) {
+    state.openIds = Array.prototype.map.call(document.querySelectorAll('details.cp-row[open]'), function (d) { return d.getAttribute('data-sid'); });
+    if (!silent) show('loading');
     var s = await sb.auth.getSession();
     if (!s.data.session) { show('login'); return; }
     $('who').textContent = s.data.session.user.email;
@@ -200,20 +202,22 @@
     // past
     $('past').innerHTML = past.length ? past.map(function (s) {
       var c = counts(s.id), np = (s.panelists || []).length;
-      return '<details class="cp-row"' + (s === past[0] && !c.video ? ' open' : '') + '><summary>' +
+      var isOpen = state.openIds ? state.openIds.indexOf(s.id) !== -1 : (s === past[0] && !c.video);
+      return '<details class="cp-row" data-sid="' + esc(s.id) + '"' + (isOpen ? ' open' : '') + '><summary>' +
         '<span class="cp-no">' + String(s.number).padStart(2, '0') + '</span>' +
         '<span class="cp-title"><b>' + esc(s.topic) + '</b><span>' + esc(fmtShort(s.session_date)) + ' · ' + np + ' panellist' + (np === 1 ? '' : 's') + (s.moderator_name ? ' · Moderator: ' + esc(s.moderator_name) : '') + '</span></span>' +
         '<span class="cp-chips"><span class="cp-chip ' + (c.video ? 'ok' : 'warn') + '">' + (c.video ? 'Video ✓' : 'Video needed') + '</span><span class="cp-chip">' + c.photo + ' photos</span></span>' +
         '<svg class="cp-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>' +
         '<div class="cp-body"><div>' + modHtml(s) + panelHtml(s) + editHtml(s) + '</div>' +
         '<div><div class="cp-group">Recordings &amp; photos</div>' +
-        '<div class="cp-media-row"><b>Session video</b>' + (c.video ? 'Uploaded ✓' : 'Not uploaded yet') + '</div>' +
-        '<div class="cp-media-row"><b>Extra clips</b>' + c.clip + ' uploaded</div>' +
-        '<div class="cp-media-row"><b>Photos</b>' + c.photo + ' uploaded</div>' +
-        '<div class="cp-media-row" style="color:var(--ink-3)">Uploading opens in the next update.</div></div></div></details>';
+        '<div class="cp-media-row"><b>Session video</b>' + (c.video ? 'Uploaded \u2713' : 'Not uploaded yet') + upBtn(s.id, 'video', c.video ? 'Replace video' : 'Choose video', false, c.video ? 'btn-outline' : 'btn-primary') + '</div>' +
+        '<div class="cp-media-row"><b>Extra clips <span style="font-weight:400;color:var(--ink-3)">(optional)</span></b>' + c.clip + ' uploaded' + upBtn(s.id, 'clip', 'Add clips', true, 'btn-outline') + '</div>' +
+        '<div class="cp-media-row"><b>Photos</b>' + c.photo + ' uploaded' + upBtn(s.id, 'photo', 'Select photos', true, 'btn-outline') + '</div>' +
+        '<div class="cp-up-status" id="st-' + esc(s.id) + '" role="status"></div></div></div></details>';
     }).join('') : '<div class="cp-empty">Your sessions will appear here once they are held.</div>';
 
     wireEdit();
+    wireUploads();
   }
 
   /* ── Edit session details ── */
@@ -238,7 +242,133 @@
         var r = await sb.from('sessions').update(payload).eq('id', form.getAttribute('data-id')).select('id');
         btn.disabled = false;
         if (r.error || !r.data || !r.data.length) { msg.textContent = 'Could not save. Please try again.'; return; }
-        load();
+        load(true);
+      });
+    });
+  }
+
+  /* ── Uploads (browser sends files straight to Google Drive) ── */
+  function upBtn(sid, kind, label, multi, cls) {
+    return '<div><label class="btn ' + cls + ' cp-up">' + esc(label) +
+      '<input type="file" data-sid="' + esc(sid) + '" data-kind="' + kind + '" accept="' + (kind === 'photo' ? 'image/*' : 'video/*') + '"' + (multi ? ' multiple' : '') + ' hidden></label></div>';
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  async function authHeader() {
+    var s = await sb.auth.getSession();
+    if (!s.data.session) throw new Error('Please sign in again.');
+    return 'Bearer ' + s.data.session.access_token;
+  }
+  async function api(path, body) {
+    var r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: await authHeader() }, body: JSON.stringify(body) });
+    var j = {};
+    try { j = await r.json(); } catch (_) {}
+    if (!r.ok) throw new Error(j.error || ('Server error (' + r.status + ').'));
+    return j;
+  }
+  function putChunk(url, blob, start, total, onLoaded) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      x.open('PUT', url);
+      x.setRequestHeader('Content-Range', 'bytes ' + start + '-' + (start + blob.size - 1) + '/' + total);
+      x.upload.onprogress = function (e) { if (e.lengthComputable) onLoaded(e.loaded); };
+      x.onload = function () { resolve({ status: x.status, text: x.responseText, range: x.getResponseHeader('Range') }); };
+      x.onerror = function () { reject(new Error('network')); };
+      x.ontimeout = x.onerror;
+      x.send(blob);
+    });
+  }
+  function askStatus(url, total) {
+    return new Promise(function (resolve, reject) {
+      var x = new XMLHttpRequest();
+      x.open('PUT', url);
+      x.setRequestHeader('Content-Range', 'bytes */' + total);
+      x.onload = function () { resolve({ status: x.status, text: x.responseText, range: x.getResponseHeader('Range') }); };
+      x.onerror = function () { reject(new Error('network')); };
+      x.send();
+    });
+  }
+  function rangeEnd(range) { var m = /bytes=0-(\d+)/.exec(range || ''); return m ? parseInt(m[1], 10) + 1 : null; }
+
+  async function uploadFile(file, kind, sid, onProgress) {
+    var init = await api('/api/upload-init', { sessionId: sid, kind: kind, fileName: file.name, mimeType: file.type || '', size: file.size });
+    var CH = 8 * 1024 * 1024, pos = 0, fileId = null, tries = 0;
+    while (fileId === null) {
+      var end = Math.min(pos + CH, file.size), res;
+      try {
+        res = await putChunk(init.uploadUrl, file.slice(pos, end), pos, file.size, function (l) { onProgress((pos + l) / file.size); });
+      } catch (e) {
+        if (++tries > 8) throw new Error('Connection lost. Please try again.');
+        await wait(Math.min(2000 * tries, 15000));
+        try {
+          var st = await askStatus(init.uploadUrl, file.size);
+          if (st.status === 200 || st.status === 201) { fileId = JSON.parse(st.text).id; break; }
+          var re = rangeEnd(st.range); pos = re === null ? 0 : re;
+        } catch (_) {}
+        continue;
+      }
+      if (res.status === 200 || res.status === 201) { fileId = JSON.parse(res.text).id; break; }
+      if (res.status === 308) {
+        tries = 0;
+        var re2 = rangeEnd(res.range);
+        pos = re2 === null ? end : re2;
+        continue;
+      }
+      if (res.status >= 500 || res.status === 429) {
+        if (++tries > 8) throw new Error('The storage service is busy. Please try again.');
+        await wait(Math.min(2000 * tries, 15000));
+        continue;
+      }
+      throw new Error('Upload failed (' + res.status + '). Please try again.');
+    }
+    onProgress(1);
+    await api('/api/upload-complete', { sessionId: sid, kind: kind, fileId: fileId });
+  }
+
+  function wireUploads() {
+    document.querySelectorAll('input[type=file][data-kind]').forEach(function (inp) {
+      inp.addEventListener('change', async function () {
+        var files = Array.prototype.slice.call(inp.files || []);
+        var kind = inp.getAttribute('data-kind'), sid = inp.getAttribute('data-sid');
+        inp.value = '';
+        if (!files.length) return;
+        var st = $('st-' + sid);
+        if (busy) { st.textContent = 'Another upload is still running. Please wait for it to finish.'; st.className = 'cp-up-status err'; return; }
+        busy = true;
+        window.onbeforeunload = function () { return 'An upload is still running.'; };
+        st.className = 'cp-up-status';
+        var done = 0, failed = [], frac = {};
+        function paint() {
+          var sum = 0; Object.keys(frac).forEach(function (k) { sum += frac[k]; });
+          var pct = Math.round(((done + sum) / files.length) * 100);
+          st.textContent = 'Uploading ' + (kind === 'photo' ? 'photos' : kind === 'clip' ? 'clips' : 'video') + '… ' + Math.min(pct, 99) + '%' +
+            (files.length > 1 ? ' (' + done + ' of ' + files.length + ' done)' : '') + '. Keep this page open.';
+        }
+        paint();
+        var queue = files.map(function (f, i) { return { f: f, i: i }; });
+        async function worker() {
+          while (queue.length) {
+            var job = queue.shift();
+            try {
+              await uploadFile(job.f, kind, sid, function (v) { frac[job.i] = v; paint(); });
+              done++;
+            } catch (e) {
+              failed.push(job.f.name + ': ' + (e.message || 'failed'));
+            }
+            delete frac[job.i];
+            paint();
+          }
+        }
+        var n = kind === 'photo' ? 3 : 1, ws = [];
+        for (var k = 0; k < n; k++) ws.push(worker());
+        await Promise.all(ws);
+        window.onbeforeunload = null;
+        busy = false;
+        await load(true);
+        var st2 = $('st-' + sid);
+        if (st2) {
+          if (failed.length) { st2.className = 'cp-up-status err'; st2.textContent = done + ' uploaded. ' + failed.length + ' failed: ' + failed.slice(0, 3).join('; '); }
+          else { st2.className = 'cp-up-status ok'; st2.textContent = 'Upload complete. Thank you!'; }
+        }
       });
     });
   }
