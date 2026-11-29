@@ -19,6 +19,56 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/inner.css">
 <noscript><style>.x-reveal{opacity:1;transform:none}</style></noscript>
+<style>
+/* Gallery layout. Scoped with gx- so nothing in site.css / inner.css is touched. */
+.gx-ink{color:#1c1a17}
+.gx-fig{margin:0;cursor:zoom-in}
+.gx-img{overflow:hidden;background:#ece6da}
+.gx-img img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.gx-fig:hover .gx-img img{transform:scale(1.025)}
+.gx-cap{display:flex;gap:6px 28px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding-top:16px;margin-top:16px;border-top:1px solid rgba(28,26,23,.16)}
+.gx-cap b{font:600 11px/1.4 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#1c1a17}
+.gx-cap span{font:italic 400 17px/1.4 'Playfair Display',serif;color:#5d574d}
+
+/* Lead */
+.gx-lead{padding:8px 0 0}
+.gx-lead .gx-img img{aspect-ratio:16/9;object-fit:cover}
+
+/* Panellist strip */
+.gx-from{padding:72px 0 8px;text-align:center}
+.gx-from .gx-kicker{font:600 11px/1.4 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7a7367;margin-bottom:22px}
+.gx-from p{font:italic 400 clamp(19px,2.2vw,26px)/1.9 'Playfair Display',serif;color:#1c1a17;max-width:980px;margin:0 auto}
+.gx-from p i{font-style:normal;color:#b9b0a0;padding:0 .55em}
+
+/* Feature story */
+.gx-story{padding:96px 0 40px}
+.gx-story-grid{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,3.6fr);gap:64px;align-items:end}
+.gx-story .gx-eyebrow{font:600 11px/1.4 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7a7367;margin-bottom:18px}
+.gx-story h3{font:700 clamp(28px,3.2vw,42px)/1.12 'Playfair Display',serif;color:#1c1a17;margin:0 0 20px}
+.gx-story h3 em{font-style:italic;font-weight:400}
+.gx-story p{font:400 16px/1.7 'DM Sans',sans-serif;color:#5d574d;margin:0 0 22px}
+.gx-credits{font:400 13px/1.9 'DM Sans',sans-serif;color:#7a7367;border-top:1px solid rgba(28,26,23,.16);padding-top:16px}
+.gx-credits b{color:#1c1a17;font-weight:600}
+
+/* Campus pairs: one large, one smaller, deliberately staggered */
+.gx-more{padding:96px 0 24px}
+.gx-more-head{max-width:640px;margin-bottom:56px}
+.gx-pair{display:grid;gap:56px;align-items:start;margin-bottom:88px}
+.gx-pair.a{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.gx-pair.a > :last-child{margin-top:120px}
+.gx-pair.b{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.gx-pair.b > :first-child{margin-top:120px}
+
+@media (max-width:900px){
+  .gx-story{padding:64px 0 24px}
+  .gx-story-grid{grid-template-columns:1fr;gap:32px}
+  .gx-from{padding-top:56px}
+  .gx-more{padding-top:64px}
+  .gx-pair.a,.gx-pair.b{grid-template-columns:1fr;gap:40px;margin-bottom:56px}
+  .gx-pair.a > :last-child,.gx-pair.b > :first-child{margin-top:0}
+  .gx-cap span{font-size:16px}
+}
+</style>
 <script src="/assets/config.js"></script>
 </head>
 <body>
@@ -42,27 +92,40 @@
 </header>
 
 <!-- LEAD -->
-<section class="g-lead">
+<section class="gx-lead">
   <div class="x-wrap">
-    <figure class="g-fig" data-lightbox>
-      <div class="g-img"><img src="/images/gallery/gat-panel-2026.jpg" alt="TBS panel in session at Global Academy of Technology" width="1280" height="720"></div>
-      <figcaption class="g-cap"><i>01</i><b>Global Academy of Technology</b><span>&ldquo;How is AI democratizing product development?&rdquo;</span></figcaption>
+    <figure class="gx-fig" data-lightbox>
+      <div class="gx-img"><img src="/images/gallery/gat-panel-2026.jpg" alt="TBS panel in session at Global Academy of Technology" width="1280" height="720"></div>
+      <figcaption class="gx-cap"><b>Global Academy of Technology</b><span>&ldquo;How is AI democratizing product development?&rdquo;</span></figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ROW 1 -->
-<section class="g-rows">
+<!-- PANELLIST STRIP -->
+<section class="gx-from">
+  <div class="x-wrap x-reveal">
+    <div class="gx-kicker">Our panellists have come from</div>
+    <p>Deloitte<i>/</i>CII<i>/</i>Sony Entertainment<i>/</i>L&amp;T<i>/</i>Cognizant<i>/</i>GMR<i>/</i>Toyota<i>/</i>Standard Chartered<i>/</i>SAP<i>/</i>Viacom18<i>/</i>Hindustan Times<i>/</i>IIM Ahmedabad<i>/</i>IIM Bangalore</p>
+  </div>
+</section>
+
+<!-- FEATURE: GAT -->
+<section class="gx-story">
   <div class="x-wrap">
-    <div class="g-row">
-      <figure class="g-fig g-a x-reveal" data-lightbox>
-        <div class="g-img"><img src="/images/gallery/gcu-2019-banner.jpg" alt="Welcome banner for TBS at Garden City University" loading="lazy"></div>
-        <figcaption class="g-cap"><i>02</i><b>Garden City University</b></figcaption>
+    <div class="gx-story-grid">
+      <figure class="gx-fig x-reveal" data-lightbox>
+        <div class="gx-img"><img src="/images/gallery/gat-stage.jpg" alt="TBS panel on stage at the Global Academy of Technology auditorium, facing a student audience" width="1932" height="1246" loading="lazy"></div>
       </figure>
-      <figure class="g-fig g-b x-reveal" data-lightbox>
-        <div class="g-img"><img src="/images/gallery/panel-collage-2.jpg" alt="TBS panel seated on white sofas on stage" loading="lazy"></div>
-        <figcaption class="g-cap"><i>03</i><b>IIT Hyderabad</b></figcaption>
-      </figure>
+      <div class="x-reveal">
+        <div class="gx-eyebrow">Global Academy of Technology</div>
+        <h3>Employability = <em>Capability &times; Visibility</em></h3>
+        <p>Leaders from marketing, sales and HR on one stage, speaking to an auditorium of students about what employers actually look for.</p>
+        <div class="gx-credits">
+          <b>Abhishek Das</b>, Polar Bear Ice Cream<br>
+          <b>Karthik M V</b>, Concorde Group<br>
+          <b>Megha Jigalur</b>, Vervent
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -82,17 +145,33 @@
   </div>
 </section>
 
-<!-- ROW 2 -->
-<section class="g-rows g-rows-2">
+<!-- MORE CAMPUSES -->
+<section class="gx-more">
   <div class="x-wrap">
-    <div class="g-row">
-      <figure class="g-fig g-c x-reveal" data-lightbox>
-        <div class="g-img"><img src="/images/gallery/panel-collage-1.jpg" alt="Two TBS panel sessions in conference rooms" loading="lazy"></div>
-        <figcaption class="g-cap"><i>04</i><b>Vanguard Business School</b></figcaption>
+    <div class="gx-more-head x-reveal">
+      <div class="x-eyebrow">On the road</div>
+      <h2 class="x-h2">Same format, <em>different rooms.</em></h2>
+    </div>
+
+    <div class="gx-pair a">
+      <figure class="gx-fig x-reveal" data-lightbox>
+        <div class="gx-img"><img src="/images/gallery/panel-collage-2.jpg" alt="TBS panel seated on white sofas on stage" loading="lazy"></div>
+        <figcaption class="gx-cap"><b>IIT Hyderabad</b></figcaption>
       </figure>
-      <figure class="g-fig g-d x-reveal" data-lightbox>
-        <div class="g-img"><img src="/images/gallery/panel-collage-3.jpg" alt="Three TBS panel moments with speakers answering questions" loading="lazy"></div>
-        <figcaption class="g-cap"><i>05</i><b>Jagadish Sheth School of Management</b></figcaption>
+      <figure class="gx-fig x-reveal" data-lightbox>
+        <div class="gx-img"><img src="/images/gallery/gcu-2019-banner.jpg" alt="Welcome banner for TBS at Garden City University" loading="lazy"></div>
+        <figcaption class="gx-cap"><b>Garden City University</b></figcaption>
+      </figure>
+    </div>
+
+    <div class="gx-pair b">
+      <figure class="gx-fig x-reveal" data-lightbox>
+        <div class="gx-img"><img src="/images/gallery/panel-collage-1.jpg" alt="Two TBS panel sessions in conference rooms" loading="lazy"></div>
+        <figcaption class="gx-cap"><b>Vanguard Business School</b></figcaption>
+      </figure>
+      <figure class="gx-fig x-reveal" data-lightbox>
+        <div class="gx-img"><img src="/images/gallery/panel-collage-3.jpg" alt="TBS panel moments with speakers answering questions" loading="lazy"></div>
+        <figcaption class="gx-cap"><b>Jagadish Sheth School of Management</b></figcaption>
       </figure>
     </div>
   </div>
