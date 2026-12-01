@@ -4,8 +4,13 @@
   "outputDirectory": ".",
   "functions": {
     "api/nomination.js": { "maxDuration": 15 },
-    "api/host.js": { "maxDuration": 15 }
+    "api/host.js": { "maxDuration": 15 },
+    "api/registration.js": { "maxDuration": 15 },
+    "api/event.js": { "maxDuration": 15 }
   },
+  "rewrites": [
+    { "source": "/events/:slug", "destination": "/api/event?slug=:slug" }
+  ],
   "headers": [
     {
       "source": "/api/(.*)",

@@ -95,7 +95,7 @@ function render(ev) {
           <div class="fg"><label for="reg_phone">WhatsApp Number *</label><input type="tel" id="reg_phone" placeholder="e.g. +91 99000 92156" autocomplete="tel"></div>
           <div class="fg"><label for="reg_type">I am a *</label>
             <select id="reg_type"><option value="" disabled selected>Select one</option><option value="Student">Student</option><option value="Faculty">Faculty</option><option value="Industry professional">Industry professional</option><option value="Other">Other</option></select></div>
-          <div class="fg"><label for="reg_org">College / Organisation *</label><input type="text" id="reg_org" placeholder="e.g. Global Academy of Technology" autocomplete="organization"></div>
+          <div class="fg"><label for="reg_org">College / Organisation *</label><input type="text" id="reg_org" placeholder="Your college or company" autocomplete="organization"></div>
           <div class="fg"><label for="reg_role">Course &amp; Year / Role</label><input type="text" id="reg_role" placeholder="e.g. MBA, 1st year" autocomplete="off"></div>
           <div class="fg full"><label for="reg_linkedin">LinkedIn URL</label><input type="url" id="reg_linkedin" placeholder="https://linkedin.com/in/..." autocomplete="off"></div>
           <div class="form-error-banner" id="form-error-banner" role="alert"><span>⚠&nbsp;</span><span id="form-error-msg">Something went wrong. Please try again.</span></div>
