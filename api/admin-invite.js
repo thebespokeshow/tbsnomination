@@ -222,9 +222,11 @@ module.exports = async function handler(req, res) {
     if (!to.length) throw httpErr(400, 'Everyone with an email has already been invited.');
     if (!process.env.RESEND_API_KEY) throw httpErr(500, 'Email is not configured.');
 
-    const isUpdate = updateAll;
+    // "Resend update to everyone" re-issues the formal invitation (calendar entry refreshes via SEQUENCE).
+    // The "Session update" wording is used only when the caller sends changed: true.
+    const isUpdate = updateAll && !!b.changed;
     const uid = s.calendar_uid || (crypto.randomUUID() + '@thebespokeshow.site');
-    const seq = isUpdate ? (s.calendar_seq || 0) + 1 : (s.calendar_seq || 0);
+    const seq = updateAll ? (s.calendar_seq || 0) + 1 : (s.calendar_seq || 0);
     const start = istToDate(s.session_date, s.start_time);
     const end = new Date(start.getTime() + (s.duration_min || 90) * 60000);
     const summary = s.topic + ' · The Bespoke Show';
